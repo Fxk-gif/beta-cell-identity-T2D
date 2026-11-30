@@ -104,7 +104,7 @@ data/
 
 | Script | Purpose |
 |---|---|
-| `ml_identity_model.py` | β-cell identity diagnostic models (logistic / SVM / random forest) with ROC, calibration, and nomogram |
+| `ml_identity_model.py` | β-cell identity diagnostic models (logistic regression and SVM) with ROC, calibration, and nomogram; a random-forest variant was explored during revision but removed from the final analysis because it failed to generalize to the validation cohort |
 | `ml_cv_rerun.py` | **Cross-validation + bootstrap AUC confidence intervals + balanced accuracy / MCC** — addresses R1-6/R2-8 (the original `ml_identity_model.py` used only a train/test split) |
 | `ml_identity_consistency.py` | Consistency analysis of the identity network |
 | `tf_network_figure.py` | Transcription-factor regulatory network (PDX1/HNF1A) |
@@ -115,7 +115,7 @@ data/
 | Script | Purpose |
 |---|---|
 | `reviewer_supplement_analysis.py` | Exploratory supplementary analyses (single-cell "core score" and progenitor/disallowed score reversal). Note: the single-cell core score here is cell-level (legacy); the manuscript's single-cell conclusions follow the donor-level scripts above |
-| `spearman_correlation.py` | **Spearman rank correlation** of per-gene fold changes across cohorts — shows ρ = 0.11 (all 15 genes) falling to −0.10 on excluding SLC2A2, confirming the concordance is driven by a single high-leverage gene |
+| `spearman_correlation.py` | **Spearman rank correlation** of per-gene fold changes across cohorts — shows ρ = 0.004 (all 15 genes) falling to −0.23 on excluding SLC2A2, confirming the concordance is driven by a single high-leverage gene |
 
 ### Data preprocessing
 
@@ -144,8 +144,8 @@ This code is provided for reproducibility of the associated manuscript. Please c
 
 ## Reviewer-response modules
 
-The `reviewer1/`, `reviewer2/`, and `figures/` directories contain the code modules written to address specific reviewer comments during revision. See `README_overview.md` for a directory-by-directory index. Together with the original pipeline above, they reproduce every analysis reported in the manuscript and in the point-by-point responses.
+The `supplementary_analyses_1/`, `supplementary_analyses_2/`, and `figures/` directories contain the code modules written during revision to address specific reviewer comments. See `supplementary_analyses_1/README_overview.md` for a directory-by-directory index. Together with the original pipeline above, they reproduce every analysis reported in the manuscript and in the point-by-point responses.
 
-- `reviewer1/` — modules addressing Reviewer 1's comments (pseudoreplication, donor-overlap, GSEA circularity, cell fraction, confounder adjustment, overfitting, progenitor score).
-- `reviewer2/` — modules addressing Reviewer 2's comments (sensitivity analyses, glycemia/proxy adjustment, TF/effector split).
+- `supplementary_analyses_1/` — modules addressing Reviewer 1's comments (pseudoreplication, donor-overlap, GSEA circularity, cell fraction, confounder adjustment, overfitting, progenitor score).
+- `supplementary_analyses_2/` — modules addressing Reviewer 2's comments (sensitivity analyses, glycemia/proxy adjustment, TF/effector split).
 - `figures/` — scripts that regenerate the revised figures.
