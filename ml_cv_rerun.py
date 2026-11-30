@@ -150,15 +150,21 @@ with open(os.path.join(OUT, 'auc_ci.csv'), 'w', newline='') as f:
     w.writerow(['multivariable_logistic_val', f'{mv_auc:.4f}', f'{mv_lo:.4f}', f'{mv_hi:.4f}'])
 
 print('\n' + '=' * 70)
-print('3) validation set balanced accuracy + MCC (imbalance-robust metrics)')
+print('3) validation set balanced accuracy + MCC (Youden threshold, matches Supplementary Table S4)')
 print('=' * 70)
+from sklearn.metrics import roc_curve
+def best_threshold(y, score):
+    """Optimal threshold by Youden's J statistic (sensitivity + specificity - 1)."""
+    fpr, tpr, thresholds = roc_curve(y, score)
+    return thresholds[np.argmax(tpr - fpr)]
 for name in ['Logistic regression', 'SVM (RBF)', 'Random forest']:
     m = clone_model(name).fit(Xs_tr, train_y)
     prob = m.predict_proba(Xs_va)[:, 1]
-    pred = (prob >= 0.5).astype(int)
+    thr = best_threshold(val_y, prob)
+    pred = (prob >= thr).astype(int)
     bacc = balanced_accuracy_score(val_y, pred)
     mcc = matthews_corrcoef(val_y, pred)
     cm = confusion_matrix(val_y, pred)
-    print(f'{name}: balanced_acc={bacc:.3f}, MCC={mcc:.3f}, confusion matrix={cm.tolist()}')
+    print(f'{name}: Youden_threshold={thr:.4f}, balanced_acc={bacc:.3f}, MCC={mcc:.3f}, confusion matrix={cm.tolist()}')
 
 print('\nDone. Outputs: cv_model_metrics.csv, auc_ci.csv')

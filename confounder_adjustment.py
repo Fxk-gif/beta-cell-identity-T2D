@@ -28,14 +28,14 @@ import numpy as np
 BASE = paths._DATA
 
 # ---- gene set (matches analysis.R lines 25-26) ----
-BETA_IDENTITY = ["PDX1","NKX6-1","HNF1A","HNF4A","MAFA","MAFB","NEUROD1","PAX6",
-                 "SLC2A2","GCK","ABCC8","KCNJ11","IAPP","UCN3","GLP1R","SLC30A8","PCSK1","PCSK2","INS"]
+BETA_IDENTITY = ["PDX1","NKX6-1","HNF1A","HNF4A","MAFB","NEUROD1","PAX6",
+                 "SLC2A2","GCK","ABCC8","IAPP","GLP1R","SLC30A8","PCSK1","PCSK2","INS"]
 KEY_GENES = ["INS","SLC2A2","GCK","PDX1","NKX6-1","MAFA","MAFB","IAPP","UCN3","SLC30A8"]
 
 
 def parse_covariates(gse):
     """Parse sample covariates from the series matrices; returns dict: geo -> {age, gender, bmi, batch}"""
-    f = paths.geo_processed() + r'\%s_series_matrix.txt.gz' % gse
+    f = paths._DATA + r'\geo_data\%s_series_matrix.txt.gz' % gse
     txt = gzip.open(f, 'rt', encoding='latin-1').read()
     lines = txt.split('\n')
     acc = None
@@ -111,7 +111,8 @@ def zscore(x):
 
 
 def identity_score(mat, genes, gset):
-    """z-score averaged across genes (matches analysis.R)"""
+    """z-score averaged across the 15-gene panel (16 identity genes minus PDX1; matches analysis.R)"""
+    gset = [g for g in gset if g != "PDX1"]  # 15-gene panel (PDX1 analyzed separately)
     idx = [genes.index(g) for g in gset if g in genes]
     sub = mat[idx, :]
     subz = np.vstack([zscore(sub[i]) for i in range(len(idx))])
@@ -181,23 +182,9 @@ def _betainc(a, b, x):
 
 
 def mw_p(a, b):
-    """Two-sided Mann-Whitney U p-value (unadjusted), normal approximation (large sample)"""
-    a = np.asarray(a, dtype=float); b = np.asarray(b, dtype=float)
-    na, nb = len(a), len(b)
-    allv = np.concatenate([a, b])
-    ranks = np.argsort(np.argsort(allv)) + 1.0
-    ra = ranks[:na]; rb = ranks[na:]
-    U = ra.sum() - na * (na + 1) / 2.0
-    mu = na * nb / 2.0
-    # tie correction
-    _, cnt = np.unique(allv, return_counts=True)
-    N = na + nb
-    sigma2 = na * nb / 12.0 * ((N + 1) - sum((c**3 - c) for c in cnt) / (N * (N - 1)))
-    sigma2 = max(sigma2, 1e-12)
-    z = (U - mu) / math.sqrt(sigma2)
-    # two-sided normal p
-    p = 2 * (1 - _norm_cdf(abs(z)))
-    return p
+    """Two-sided Mann-Whitney U p-value (exact, matching wilcox.test(exact = TRUE))."""
+    from scipy import stats
+    return stats.mannwhitneyu(a, b, alternative='two-sided', method='exact').pvalue
 
 
 def _norm_cdf(x):

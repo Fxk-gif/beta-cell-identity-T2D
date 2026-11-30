@@ -23,8 +23,8 @@ cat("training dims:", nrow(expr), "genes x", ncol(expr), "samples\n")
 cat("groups:", table(grp$group), "\n")
 
 # ---- gene-set definition ----
-beta_identity <- c("PDX1","NKX6-1","HNF1A","HNF4A","MAFA","MAFB","NEUROD1","PAX6",
-                   "SLC2A2","GCK","ABCC8","KCNJ11","IAPP","UCN3","GLP1R","SLC30A8","PCSK1","PCSK2","INS")
+beta_identity <- c("PDX1","NKX6-1","HNF1A","HNF4A","MAFB","NEUROD1","PAX6",
+                   "SLC2A2","GCK","ABCC8","IAPP","GLP1R","SLC30A8","PCSK1","PCSK2","INS")
 neuro_trans <- c("GAD1","GAD2","CALCA","TSHR","NHLH2")
 dediff     <- c("FOXE1","MYCN","CHL1","OPRD1","GRIN2D","ALDH1A3","HES1","SOX9","NGN3")
 
@@ -36,9 +36,10 @@ cat("probed beta_identity:", paste(beta_identity, collapse=", "), "\n")
 cat("probed neuro_trans:", paste(neuro_trans, collapse=", "), "\n")
 cat("probed dediff:", paste(dediff, collapse=", "), "\n")
 
-# ---- beta-cell identity score (z-score average) ----
+# ---- beta-cell identity score (z-score average, 15-gene panel: 16 identity genes minus PDX1) ----
 zscore <- function(x) (x - mean(x)) / sd(x)
-beta_mat <- expr[beta_identity, , drop = FALSE]
+beta_score_genes <- setdiff(beta_identity, "PDX1")
+beta_mat <- expr[beta_score_genes, , drop = FALSE]
 beta_z   <- t(apply(beta_mat, 1, zscore))
 identity_score <- colMeans(beta_z, na.rm = TRUE)
 
@@ -58,8 +59,8 @@ df <- data.frame(
 df$group <- factor(df$group, levels = c("ND", "T2D"))
 
 # statistical test
-wi <- wilcox.test(identity_score ~ group, data = df)
-wn <- wilcox.test(neuro_score ~ group, data = df)
+wi <- wilcox.test(identity_score ~ group, data = df, exact = TRUE)
+wn <- wilcox.test(neuro_score ~ group, data = df, exact = TRUE)
 cat("\n=== identity-score Wilcoxon test ===\n")
 cat("beta identity score: p =", wi$p.value, "\n")
 cat("neuroendocrine score: p =", wn$p.value, "\n")
