@@ -50,7 +50,7 @@ The "maturation–exhaustion" phenotype overlaps substantially with established 
 
 **Moderate-to-substantial, in the direction of further narrowing the argument:**
 
-1. The full identity score being nonsignificant at the single-cell level directly weakens the claim of a coordinated decline of the identity program at single-cell resolution; the single-cell evidence must be downgraded from "significant decline of the full score" to "downregulation of individual genes (SLC2A2)".
+1. The full identity score being nonsignificant at the single-cell level directly weakens the claim of a concordant decline of the identity program at single-cell resolution; the single-cell evidence must be downgraded from "significant decline of the full score" to "downregulation of individual genes (SLC2A2)".
 2. The causal-language softening (GSEA/PPI cannot demonstrate a cascade) is consistent with Reviewer 1, Comment 7, and is a necessary narrowing of the manuscript's wording.
 3. The "maturation–exhaustion" concept is downgraded from an "independent mechanism" to "an expression pattern consistent with dedifferentiation", echoing the withdrawal of the "mature β-cell exhaustion" claim in Comment 4.
 4. **What is retained:** the SLC2A2 single-gene downregulation (donor-level p=0.018; both bulk cohorts p<1e-5) and the significant bulk enrichment in the discovery cohort. This is the strongest and the only evidence that holds simultaneously across both bulk and single-cell analyses.

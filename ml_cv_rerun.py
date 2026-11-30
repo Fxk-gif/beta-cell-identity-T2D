@@ -10,6 +10,8 @@ This script:
 2. Uses bootstrap to estimate the 95% CI of the single-gene SLC2A2 AUC on the validation set (GSE76894, n=103)
 3. Reports balanced accuracy and Matthews correlation coefficient (MCC), robust under the 19:84 class imbalance
 
+Note: the random forest was evaluated alongside logistic regression and SVM but was removed from the final analysis (Table S4) after it produced reversed rankings on the validation cohort (validation AUC = 0.334; see the Round-4 response to Reviewer 1). The final manuscript therefore reports only logistic regression and SVM.
+
 Outputs: ml_output/cv_model_metrics.csv (CV metrics), ml_output/auc_ci.csv (AUC CIs)
 """
 import csv, os

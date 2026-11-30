@@ -3,7 +3,7 @@
 Beta-cell identity-gene diagnostic model + nomogram + calibration curve
 Training set: GSE76895 (68 samples: 36 T2D + 32 ND)
 Validation set: GSE76894 (103 samples: 19 T2D + 84 ND, no PDX1 probe)
-Three models: logistic regression / SVM (RBF) / random forest
+Three models were explored: logistic regression / SVM (RBF) / random forest. The random forest was removed from the final analysis (Table S4) after it failed to generalize to the validation cohort (reversed ranking, validation AUC = 0.334); the manuscript reports only logistic regression and SVM.
 Outputs: ROC curves, confusion matrices, metric table, nomogram, calibration curves
 """
 import os, csv, warnings

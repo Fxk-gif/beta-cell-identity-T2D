@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Consistency analysis of the beta-cell identity network's coordinated downregulation
+Consistency analysis of the beta-cell identity network's concordant downregulation
 Figure 1: scatter of identity-gene downregulation consistency across the two bulk datasets (log2FC GSE76895 vs GSE76894)
 Figure 2: stratified boxplots of the identity score (T2D vs ND, two datasets side by side)
 Figure 3: ranking of each identity gene's contribution (loading) to the identity score
@@ -129,7 +129,7 @@ plt.barh(contrib['gene'], contrib['mean_fc'], color=cols, edgecolor='black', alp
 plt.axvline(0, color='grey', lw=0.8)
 plt.xlabel('Mean log2FC (T2DM vs ND)', fontsize=12)
 plt.ylabel('Identity gene', fontsize=12)
-plt.title('Contribution of each identity gene to the coordinated downregulation', fontsize=12)
+plt.title('Contribution of each identity gene to the concordant downregulation', fontsize=12)
 plt.grid(alpha=0.3, axis='x')
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, 'ml_loading.png'), dpi=200)
