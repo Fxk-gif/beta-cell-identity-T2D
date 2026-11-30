@@ -1,3 +1,23 @@
+# -*- coding: utf-8 -*-
+"""
+Collapse microarray probes to gene symbols (highest mean-expression probe wins).
+
+Note on genes absent from the collapsed matrix (GPL570 / HGU133 Plus 2.0):
+a few curated identity/factor genes do not survive collapsing for legitimate
+platform reasons and are therefore not testable at the bulk level:
+
+  - MAFA: no probe is annotated to "MAFA" in the GPL570 symbol table; its
+    historical probe 218224_at is annotated as PNMA1 (sequence-homology
+    ambiguity), so the MAFA signal collapses to PNMA1 rather than MAFA.
+  - KCNJ11 (probe 231740_at) and UCN3 (probe 1552676_at): these probes exist
+    in the annotation table but are absent from the RMA-normalized probe
+    matrix (filtered during preprocessing), so the genes are not detected.
+
+This is a platform/annotation limitation, not an analysis bug; these genes are
+reported as "not examined at the bulk level" in the manuscript. It explains why
+the alias-deduplicated, probe-filtered gene-set sizes are 7 / 11 / 13 / 17
+rather than the full curated set sizes.
+"""
 import csv, os, sys
 import paths
 from collections import defaultdict
