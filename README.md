@@ -90,7 +90,8 @@ data/
 
 | Script | Purpose |
 |---|---|
-| `gsea.py` | Original GSEA (hand-written enrichment score + permutations) |
+| `gsea.py` | Original GSEA (hand-written enrichment score + permutations), discovery cohort GSE76895 |
+| `validation_gsea.py` | **Validation-cohort GSEA** — the same enrichment test run on GSE76894, producing the cross-cohort comparison in Supplementary Table S1 (per-gene log2FC = mean T2D − mean ND) |
 | `gsea_overlap_corrected.py` | **Overlap-corrected GSEA** — removes genes shared between curated TF target sets and the identity score, addressing the reviewer circularity concern (R1-3). Includes a sanity check reproducing the original ES values |
 | `gsea_plot.R` | GSEA enrichment plots |
 
@@ -129,7 +130,7 @@ data/
 1. Download the four GEO datasets listed above; place processed matrices in `data/` (or set `T2D_REPO_DATA`).
 2. Run `collapse_genes.py` then `build_r3_inputs.py` to prepare the bulk input matrices.
 3. Run `analysis.R` for the main bulk analysis, `validation.R` and `consistency.R` for validation and concordance.
-4. Run `gsea.py` then `gsea_overlap_corrected.py` for GSEA (the latter reproduces the original ES values before removing shared genes).
+4. Run `gsea.py` then `validation_gsea.py` for the per-cohort GSEA, and `gsea_overlap_corrected.py` for the overlap correction (the latter reproduces the original ES values before removing shared genes).
 5. Run `confounder_adjustment.py` for the confounder-adjusted results.
 6. Run `xin_donor_level.py` and `baron_donor_level.py` for the donor-level single-cell reanalysis.
 7. Run `ml_cv_rerun.py` for cross-validation and AUC confidence intervals; `spearman_correlation.py` for the rank-based concordance check.

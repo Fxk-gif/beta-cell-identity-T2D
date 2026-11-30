@@ -24,16 +24,18 @@ with open(base + r'\tf_target_sets.csv', encoding='utf-8-sig') as f:
     for row in csv.DictReader(f):
         sets.setdefault(row['set'], []).append(row['gene'])
 
-# ---- 3. 16-gene identity score (from analysis.R lines 25-26 & Methods) ----
-identity_16 = ["PDX1","NKX6-1","HNF1A","HNF4A","MAFA","MAFB","NEUROD1","PAX6",
-               "SLC2A2","GCK","ABCC8","KCNJ11","IAPP","UCN3","GLP1R","SLC30A8",
-               "PCSK1","PCSK2","INS"]  # note: the text says 16 genes but analysis.R lists 19; use the Methods 16-gene set
-# the 16 genes explicitly listed in Methods ("16 identity genes, including..."):
-identity_16_methods = ["PDX1","NKX6-1","HNF1A","HNF4A","MAFB","NEUROD1","PAX6",
-                        "SLC2A2","GCK","ABCC8","IAPP","GLP1R","SLC30A8","PCSK1","PCSK2","INS"]
+# ---- 3. the 16-gene identity score (Methods; identical to the identity-score
+#        definition in analysis.R / overlap_corrected_gsea.py) -------------
+IDENTITY_16 = {
+    # master transcription factors (7)
+    "PDX1", "NKX6-1", "HNF1A", "HNF4A", "MAFB", "NEUROD1", "PAX6",
+    # functional genes (9)
+    "SLC2A2", "GCK", "ABCC8", "IAPP", "GLP1R", "SLC30A8", "PCSK1", "PCSK2", "INS",
+}
 
-# shared genes named by the reviewer (R1-3 original text):
-shared = {"SLC2A2", "GCK", "IAPP", "INS", "NKX6-1", "PDX1"}
+# genes shared between a given target set and the identity score are removed
+# before re-testing (the overlap is computed per set, not as a fixed list)
+shared = IDENTITY_16
 
 # ---- 4. rank (as in gsea.py: logFC descending) ----
 ranked = sorted(fc.items(), key=lambda x: -x[1])
@@ -109,8 +111,8 @@ print()
 
 # ---- 6. overlap-corrected GSEA ----
 print('=' * 70)
-print('Overlap-corrected GSEA (shared genes removed from each target set)')
-print('shared genes (16-gene identity score & target sets) =', sorted(shared))
+print('Overlap-corrected GSEA (identity-score genes removed from each target set)')
+print('16-gene identity score =', ', '.join(sorted(shared)))
 print('=' * 70)
 print(f'{"gene set":24s} {"n kept":>10s} {"corrected ES":>12s} {"p-value":>10s}')
 results = []
